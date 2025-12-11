@@ -1,0 +1,1268 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>GitHub Workshop - VS Code Edition</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        :root {
+            --primary: #2d333b;
+            --secondary: #444c56;
+            --accent: #1f6feb;
+            --light: #f6f8fa;
+            --text: #e6edf3;
+            --success: #238636;
+            --terminal: #0d1117;
+        }
+        
+        body {
+            background-color: var(--primary);
+            color: var(--text);
+            line-height: 1.6;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+        
+        header {
+            background-color: var(--secondary);
+            padding: 30px 0;
+            border-bottom: 3px solid var(--accent);
+            text-align: center;
+        }
+        
+        h1 {
+            font-size: 2.8rem;
+            margin-bottom: 10px;
+            color: var(--text);
+        }
+        
+        .tagline {
+            font-size: 1.3rem;
+            color: #8b949e;
+            margin-bottom: 20px;
+        }
+        
+        .highlight {
+            color: var(--accent);
+            font-weight: bold;
+        }
+        
+        .workshop-info {
+            display: flex;
+            justify-content: center;
+            gap: 30px;
+            flex-wrap: wrap;
+            margin-top: 20px;
+        }
+        
+        .info-card {
+            background-color: var(--primary);
+            padding: 15px 25px;
+            border-radius: 8px;
+            border-left: 4px solid var(--accent);
+        }
+        
+        .info-card i {
+            color: var(--accent);
+            margin-right: 10px;
+        }
+        
+        .roadmap-section {
+            padding: 50px 0;
+            background-color: var(--secondary);
+        }
+        
+        .section-title {
+            text-align: center;
+            font-size: 2.2rem;
+            margin-bottom: 40px;
+            position: relative;
+        }
+        
+        .section-title:after {
+            content: '';
+            position: absolute;
+            width: 80px;
+            height: 4px;
+            background-color: var(--accent);
+            bottom: -10px;
+            left: 50%;
+            transform: translateX(-50%);
+        }
+        
+        .roadmap-container {
+            display: flex;
+            flex-direction: column;
+            gap: 30px;
+        }
+        
+        .step {
+            background-color: var(--primary);
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+            transition: transform 0.3s ease;
+        }
+        
+        .step:hover {
+            transform: translateY(-5px);
+        }
+        
+        .step-header {
+            background-color: rgba(31, 111, 235, 0.1);
+            padding: 20px;
+            border-left: 5px solid var(--accent);
+            display: flex;
+            align-items: center;
+        }
+        
+        .step-number {
+            background-color: var(--accent);
+            color: white;
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            font-size: 1.2rem;
+            margin-right: 15px;
+        }
+        
+        .step-title {
+            font-size: 1.5rem;
+        }
+        
+        .step-content {
+            padding: 25px;
+        }
+        
+        .substep {
+            margin-bottom: 20px;
+            padding-left: 15px;
+            border-left: 3px solid var(--secondary);
+        }
+        
+        .code-block {
+            background-color: var(--terminal);
+            border-radius: 8px;
+            padding: 15px;
+            margin: 15px 0;
+            overflow-x: auto;
+            font-family: 'Courier New', monospace;
+            border-left: 4px solid var(--accent);
+        }
+        
+        .terminal-block {
+            background-color: var(--terminal);
+            border-radius: 8px;
+            padding: 15px;
+            margin: 15px 0;
+            overflow-x: auto;
+            font-family: 'Courier New', monospace;
+            border-left: 4px solid #3fb950;
+        }
+        
+        .command {
+            color: #7ee787;
+        }
+        
+        .comment {
+            color: #8b949e;
+        }
+        
+        .checklist {
+            list-style-type: none;
+            margin: 20px 0;
+        }
+        
+        .checklist li {
+            padding: 8px 0;
+            padding-left: 30px;
+            position: relative;
+        }
+        
+        .checklist li:before {
+            content: '✓';
+            position: absolute;
+            left: 0;
+            color: var(--success);
+            font-weight: bold;
+        }
+        
+        .workflow-section {
+            padding: 50px 0;
+            background-color: var(--primary);
+        }
+        
+        .workflow-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+            margin-top: 40px;
+        }
+        
+        .workflow-card {
+            background-color: var(--secondary);
+            padding: 30px;
+            border-radius: 10px;
+            text-align: center;
+        }
+        
+        .workflow-step {
+            display: flex;
+            align-items: center;
+            margin-bottom: 20px;
+            text-align: left;
+        }
+        
+        .workflow-step-number {
+            background-color: var(--accent);
+            color: white;
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            font-size: 1.2rem;
+            margin-right: 15px;
+            flex-shrink: 0;
+        }
+        
+        .golden-rule {
+            background-color: rgba(59, 185, 80, 0.1);
+            border: 2px solid #3fb950;
+            border-radius: 10px;
+            padding: 25px;
+            margin: 30px 0;
+            text-align: center;
+        }
+        
+        .golden-rule h3 {
+            color: #3fb950;
+            margin-bottom: 15px;
+        }
+        
+        .combined-workflow {
+            background-color: rgba(31, 111, 235, 0.1);
+            border-radius: 10px;
+            padding: 25px;
+            margin: 30px 0;
+        }
+        
+        .workflow-columns {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 30px;
+            margin-top: 20px;
+        }
+        
+        .workflow-column {
+            background-color: var(--primary);
+            padding: 20px;
+            border-radius: 8px;
+        }
+        
+        .results-section {
+            padding: 50px 0;
+            background-color: var(--secondary);
+        }
+        
+        .results-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 25px;
+            margin-top: 40px;
+        }
+        
+        .result-card {
+            background-color: var(--primary);
+            padding: 25px;
+            border-radius: 10px;
+            text-align: center;
+            transition: all 0.3s ease;
+        }
+        
+        .result-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.3);
+        }
+        
+        .result-icon {
+            font-size: 2.5rem;
+            color: var(--accent);
+            margin-bottom: 15px;
+        }
+        
+        .printable-section {
+            padding: 50px 0;
+            background-color: var(--primary);
+            text-align: center;
+        }
+        
+        .printable-checklist {
+            background-color: var(--secondary);
+            padding: 30px;
+            border-radius: 10px;
+            max-width: 800px;
+            margin: 0 auto;
+            text-align: left;
+            border: 2px dashed var(--accent);
+        }
+        
+        .printable-checklist ol {
+            margin-left: 20px;
+            margin-top: 20px;
+        }
+        
+        .printable-checklist li {
+            margin-bottom: 15px;
+            padding-left: 10px;
+        }
+        
+        .printable-checklist strong {
+            color: var(--accent);
+        }
+        
+        .btn {
+            display: inline-block;
+            background-color: var(--accent);
+            color: white;
+            padding: 12px 25px;
+            border-radius: 6px;
+            text-decoration: none;
+            font-weight: bold;
+            margin-top: 20px;
+            transition: background-color 0.3s;
+            border: none;
+            cursor: pointer;
+        }
+        
+        .btn:hover {
+            background-color: #0d5bc2;
+        }
+        
+        .cheatsheet-btn {
+            background-color: #3fb950;
+            margin: 10px;
+        }
+        
+        .cheatsheet-btn:hover {
+            background-color: #2ea043;
+        }
+        
+        footer {
+            background-color: var(--secondary);
+            padding: 30px 0;
+            text-align: center;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+        }
+        
+        .workshop-progress {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background-color: var(--primary);
+            padding: 15px;
+            border-radius: 8px;
+            margin-bottom: 30px;
+            position: sticky;
+            top: 10px;
+            z-index: 100;
+        }
+        
+        .progress-bar {
+            flex-grow: 1;
+            height: 10px;
+            background-color: var(--secondary);
+            border-radius: 5px;
+            margin: 0 20px;
+            overflow: hidden;
+        }
+        
+        .progress-fill {
+            height: 100%;
+            background-color: var(--success);
+            width: 14%;
+            transition: width 0.5s ease;
+        }
+        
+        .workflow-visual {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 20px;
+            margin: 30px 0;
+        }
+        
+        .workflow-item {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            text-align: center;
+            width: 120px;
+        }
+        
+        .workflow-circle {
+            width: 70px;
+            height: 70px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.8rem;
+            margin-bottom: 10px;
+        }
+        
+        .add-circle { background-color: #1a7f37; }
+        .commit-circle { background-color: #0d5bc2; }
+        .push-circle { background-color: #8250df; }
+        
+        .arrow {
+            font-size: 2rem;
+            color: var(--accent);
+        }
+        
+        @media (max-width: 768px) {
+            .workshop-info {
+                flex-direction: column;
+                align-items: center;
+            }
+            
+            .info-card {
+                width: 100%;
+                max-width: 400px;
+            }
+            
+            .results-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .workflow-container {
+                grid-template-columns: 1fr;
+            }
+            
+            .workshop-progress {
+                flex-direction: column;
+                gap: 10px;
+            }
+            
+            .progress-bar {
+                width: 100%;
+                margin: 10px 0;
+            }
+            
+            .workflow-visual {
+                flex-direction: column;
+            }
+            
+            .arrow {
+                transform: rotate(90deg);
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="container">
+            <h1><i class="fab fa-github"></i> GitHub Workshop <span class="highlight">VS Code Edition</span></h1>
+            <p class="tagline">Beginner-friendly guide to Git & GitHub through VS Code UI + Terminal Basics</p>
+            
+            <div class="workshop-info">
+                <div class="info-card">
+                    <i class="fas fa-user-graduate"></i> Perfect for beginners
+                </div>
+                <div class="info-card">
+                    <i class="fas fa-code"></i> VS Code UI + Terminal
+                </div>
+                <div class="info-card">
+                    <i class="fas fa-rocket"></i> Real Git workflow
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <div class="container">
+        <div class="workshop-progress">
+            <span>Workshop Progress:</span>
+            <div class="progress-bar">
+                <div class="progress-fill" id="progressFill"></div>
+            </div>
+            <span id="progressText">Step 1 of 8</span>
+        </div>
+    </div>
+
+    <section class="roadmap-section">
+        <div class="container">
+            <h2 class="section-title">Workshop Roadmap</h2>
+            <p style="text-align: center; margin-bottom: 40px; font-size: 1.2rem;">Follow these 8 steps to publish and maintain your first website with GitHub</p>
+            
+            <div class="roadmap-container">
+                <!-- Step 1 -->
+                <div class="step" id="step1">
+                    <div class="step-header">
+                        <div class="step-number">1</div>
+                        <h3 class="step-title">Install Tools</h3>
+                    </div>
+                    <div class="step-content">
+                        <p>Students need to install these tools before starting:</p>
+                        
+                        <div class="substep">
+                            <h4><i class="fab fa-git-alt"></i> Git</h4>
+                            <p>Required even though we'll use VS Code GUI. Download from <a href="https://git-scm.com" target="_blank" style="color: var(--accent);">git-scm.com</a> (use default settings during installation)</p>
+                        </div>
+                        
+                        <div class="substep">
+                            <h4><i class="fas fa-code"></i> Visual Studio Code</h4>
+                            <p>Download from <a href="https://code.visualstudio.com" target="_blank" style="color: var(--accent);">code.visualstudio.com</a></p>
+                            <p>Install these extensions in VS Code:</p>
+                            <ul class="checklist">
+                                <li>GitHub Pull Requests & Issues</li>
+                                <li>Live Server (optional for HTML preview)</li>
+                            </ul>
+                        </div>
+                        
+                        <div class="substep">
+                            <h4><i class="fab fa-github"></i> GitHub Account</h4>
+                            <p>Create a free account at <a href="https://github.com" target="_blank" style="color: var(--accent);">github.com</a> if you don't have one</p>
+                        </div>
+                        
+                        <button class="btn mark-complete" data-step="1">Mark Step Complete</button>
+                    </div>
+                </div>
+                
+                <!-- Step 2 -->
+                <div class="step" id="step2">
+                    <div class="step-header">
+                        <div class="step-number">2</div>
+                        <h3 class="step-title">Create HTML Project in VS Code</h3>
+                    </div>
+                    <div class="step-content">
+                        <div class="substep">
+                            <h4>1. Open VS Code</h4>
+                        </div>
+                        
+                        <div class="substep">
+                            <h4>2. Create new folder</h4>
+                            <p>File → New Folder → Name it "my-website"</p>
+                        </div>
+                        
+                        <div class="substep">
+                            <h4>3. Create index.html file</h4>
+                            <p>Right-click in Explorer → New File → "index.html"</p>
+                        </div>
+                        
+                        <div class="substep">
+                            <h4>4. Add basic HTML code</h4>
+                            <div class="code-block">
+&lt;!DOCTYPE html&gt;
+&lt;html&gt;
+&lt;head&gt;
+    &lt;title&gt;My GitHub Website&lt;/title&gt;
+&lt;/head&gt;
+&lt;body&gt;
+    &lt;h1&gt;Hello from VS Code GitHub Workshop!&lt;/h1&gt;
+    &lt;p&gt;My first website hosted with GitHub Pages&lt;/p&gt;
+&lt;/body&gt;
+&lt;/html&gt;
+                            </div>
+                        </div>
+                        
+                        <div class="substep">
+                            <h4>5. Preview with Live Server (optional)</h4>
+                            <p>Click "Go Live" button at bottom-right of VS Code to preview your website</p>
+                        </div>
+                        
+                        <button class="btn mark-complete" data-step="2">Mark Step Complete</button>
+                    </div>
+                </div>
+                
+                <!-- Step 3 -->
+                <div class="step" id="step3">
+                    <div class="step-header">
+                        <div class="step-number">3</div>
+                        <h3 class="step-title">Initialize Git in VS Code</h3>
+                    </div>
+                    <div class="step-content">
+                        <p>No terminal needed! Everything happens in VS Code UI.</p>
+                        
+                        <div class="substep">
+                            <h4>1. Open Source Control panel</h4>
+                            <p>Click the Git icon on the left sidebar (or press Ctrl+Shift+G)</p>
+                        </div>
+                        
+                        <div class="substep">
+                            <h4>2. Initialize Repository</h4>
+                            <p>Click the "Initialize Repository" button</p>
+                            <p>This creates a local Git repository in your project folder</p>
+                        </div>
+                        
+                        <div class="substep">
+                            <h4>3. Check the changes</h4>
+                            <p>You'll see your files appear in the Source Control panel</p>
+                            <p><span style="color: #7ee787;">U</span> = Untracked (new files)</p>
+                            <p><span style="color: #ffa657;">M</span> = Modified (changed files)</p>
+                        </div>
+                        
+                        <button class="btn mark-complete" data-step="3">Mark Step Complete</button>
+                    </div>
+                </div>
+                
+                <!-- Step 4 -->
+                <div class="step" id="step4">
+                    <div class="step-header">
+                        <div class="step-number">4</div>
+                        <h3 class="step-title">Commit Changes Using VS Code</h3>
+                    </div>
+                    <div class="step-content">
+                        <div class="substep">
+                            <h4>1. Stage your changes</h4>
+                            <p>Click the "+" icon next to each file to stage them, or click the "+" above all changes to stage everything</p>
+                        </div>
+                        
+                        <div class="substep">
+                            <h4>2. Write a commit message</h4>
+                            <p>In the message box, type: <strong>"Initial commit"</strong></p>
+                        </div>
+                        
+                        <div class="substep">
+                            <h4>3. Commit the changes</h4>
+                            <p>Click the checkmark (✓) icon or press Ctrl+Enter to commit</p>
+                            <p>That's it! Your project is now version-controlled with Git</p>
+                        </div>
+                        
+                        <div class="substep">
+                            <h4>Tip:</h4>
+                            <p>Make small, frequent commits with descriptive messages like "Add header", "Update colors", "Fix typo"</p>
+                        </div>
+                        
+                        <button class="btn mark-complete" data-step="4">Mark Step Complete</button>
+                    </div>
+                </div>
+                
+                <!-- Step 5 -->
+                <div class="step" id="step5">
+                    <div class="step-header">
+                        <div class="step-number">5</div>
+                        <h3 class="step-title">Publish Directly to GitHub (One Click!)</h3>
+                    </div>
+                    <div class="step-content">
+                        <p>VS Code makes publishing to GitHub extremely easy:</p>
+                        
+                        <div class="substep">
+                            <h4>1. Open Source Control panel</h4>
+                            <p>Make sure you have committed your changes first</p>
+                        </div>
+                        
+                        <div class="substep">
+                            <h4>2. Click "Publish to GitHub"</h4>
+                            <p>Look for the "Publish Branch" button in the bottom-left or in the Source Control panel</p>
+                        </div>
+                        
+                        <div class="substep">
+                            <h4>3. Login to GitHub</h4>
+                            <p>VS Code will open a browser window for you to login to GitHub</p>
+                        </div>
+                        
+                        <div class="substep">
+                            <h4>4. Choose repository settings</h4>
+                            <p>Select "Public" repository (free for everyone)</p>
+                            <p>Uncheck "Private" if you want your code to be visible to everyone</p>
+                        </div>
+                        
+                        <div class="substep">
+                            <h4>5. Done!</h4>
+                            <p>VS Code automatically creates the GitHub repository and pushes your code</p>
+                            <p>Your code is now live on GitHub!</p>
+                        </div>
+                        
+                        <button class="btn mark-complete" data-step="5">Mark Step Complete</button>
+                    </div>
+                </div>
+                
+                <!-- Step 6 -->
+                <div class="step" id="step6">
+                    <div class="step-header">
+                        <div class="step-number">6</div>
+                        <h3 class="step-title">Enable GitHub Pages to Host Your Website</h3>
+                    </div>
+                    <div class="step-content">
+                        <div class="substep">
+                            <h4>1. Go to GitHub.com</h4>
+                            <p>Open your repository on GitHub in a browser</p>
+                        </div>
+                        
+                        <div class="substep">
+                            <h4>2. Open Settings</h4>
+                            <p>Click the "Settings" tab in your repository</p>
+                        </div>
+                        
+                        <div class="substep">
+                            <h4>3. Navigate to Pages</h4>
+                            <p>In the left sidebar, click "Pages"</p>
+                        </div>
+                        
+                        <div class="substep">
+                            <h4>4. Configure source</h4>
+                            <p>Under "Build and deployment" → "Source", select: <strong>Deploy from a branch</strong></p>
+                            <p>Then select: <strong>main</strong> branch</p>
+                            <p>Folder: <strong>/ (root)</strong></p>
+                        </div>
+                        
+                        <div class="substep">
+                            <h4>5. Save</h4>
+                            <p>Click the "Save" button</p>
+                        </div>
+                        
+                        <div class="substep">
+                            <h4>6. Wait for deployment</h4>
+                            <p>GitHub will start building your site. Wait 1-2 minutes.</p>
+                            <p>Refresh the page to see your live URL!</p>
+                        </div>
+                        
+                        <div class="code-block">
+Your website will be published at:
+👉 https://yourusername.github.io/repository-name/
+                        </div>
+                        
+                        <button class="btn mark-complete" data-step="6">Mark Step Complete</button>
+                    </div>
+                </div>
+                
+                <!-- NEW STEP: Git Workflow After Repository Is Linked -->
+                <div class="step" id="step7">
+                    <div class="step-header">
+                        <div class="step-number">7</div>
+                        <h3 class="step-title">⭐ Git Workflow After Repository Is Linked</h3>
+                    </div>
+                    <div class="step-content">
+                        <p><strong>Now that your project is linked to GitHub, learn the terminal commands for updating your code!</strong></p>
+                        <p>Use VS Code Terminal for future changes (Terminal → New Terminal)</p>
+                        
+                        <div class="workflow-visual">
+                            <div class="workflow-item">
+                                <div class="workflow-circle add-circle">
+                                    <i class="fas fa-plus"></i>
+                                </div>
+                                <span>Add Changes</span>
+                            </div>
+                            
+                            <div class="arrow">→</div>
+                            
+                            <div class="workflow-item">
+                                <div class="workflow-circle commit-circle">
+                                    <i class="fas fa-check"></i>
+                                </div>
+                                <span>Commit</span>
+                            </div>
+                            
+                            <div class="arrow">→</div>
+                            
+                            <div class="workflow-item">
+                                <div class="workflow-circle push-circle">
+                                    <i class="fas fa-upload"></i>
+                                </div>
+                                <span>Push</span>
+                            </div>
+                        </div>
+                        
+                        <div class="substep">
+                            <h4>1️⃣ Check current status</h4>
+                            <p>Shows which files are modified or untracked.</p>
+                            <div class="terminal-block">
+                                <span class="command">git status</span>
+                            </div>
+                        </div>
+                        
+                        <div class="substep">
+                            <h4>2️⃣ Add updated/changed files</h4>
+                            <p>Add everything:</p>
+                            <div class="terminal-block">
+                                <span class="command">git add .</span>
+                            </div>
+                            <p>Or add a specific file:</p>
+                            <div class="terminal-block">
+                                <span class="command">git add index.html</span>
+                            </div>
+                        </div>
+                        
+                        <div class="substep">
+                            <h4>3️⃣ Commit the changes</h4>
+                            <p>Every commit needs a message.</p>
+                            <div class="terminal-block">
+                                <span class="command">git commit -m "Updated homepage content"</span>
+                            </div>
+                        </div>
+                        
+                        <div class="substep">
+                            <h4>4️⃣ Push changes to GitHub</h4>
+                            <p>Send the latest changes to the remote repository.</p>
+                            <div class="terminal-block">
+                                <span class="command">git push</span>
+                                <br><br>
+                                <span class="comment"># This automatically updates GitHub Pages (after 20–30 sec)</span>
+                            </div>
+                        </div>
+                        
+                        <div class="golden-rule">
+                            <h3>🎯 Teach Students This Golden Rule</h3>
+                            <p>Every time you change your code, follow the 3-step cycle:</p>
+                            <p style="font-size: 1.5rem; margin: 15px 0; color: #3fb950;">
+                                <strong>Add → Commit → Push</strong>
+                            </p>
+                            <div class="terminal-block">
+                                <span class="command">git add .</span><br>
+                                <span class="command">git commit -m "your message"</span><br>
+                                <span class="command">git push</span>
+                            </div>
+                            <p>This becomes muscle memory for developers!</p>
+                        </div>
+                        
+                        <button class="btn mark-complete" data-step="7">Mark Step Complete</button>
+                    </div>
+                </div>
+                
+                <!-- Step 8 -->
+                <div class="step" id="step8">
+                    <div class="step-header">
+                        <div class="step-number">8</div>
+                        <h3 class="step-title">Useful Git Commands & Daily Workflow</h3>
+                    </div>
+                    <div class="step-content">
+                        <div class="substep">
+                            <h4>⭐ FULL STUDENT WORKFLOW (Daily Use After First Push)</h4>
+                            <p>Whenever they update HTML/CSS/JS files:</p>
+                            <div class="terminal-block">
+                                <span class="comment"># Step 1: Open VS Code → Terminal → New Terminal</span><br><br>
+                                <span class="comment"># Step 2: Run these commands:</span><br>
+                                <span class="command">git status</span><br>
+                                <span class="command">git add .</span><br>
+                                <span class="command">git commit -m "Describe what you changed"</span><br>
+                                <span class="command">git push</span><br><br>
+                                <span class="comment"># Done ✔ Their website updates automatically on GitHub.</span>
+                            </div>
+                        </div>
+                        
+                        <div class="combined-workflow">
+                            <h3>🧭 Combine With VS Code UI for Beginners</h3>
+                            <div class="workflow-columns">
+                                <div class="workflow-column">
+                                    <h4>Use VS Code UI for:</h4>
+                                    <ul class="checklist">
+                                        <li>Initial publish</li>
+                                        <li>Seeing files changed</li>
+                                        <li>Viewing commit differences</li>
+                                        <li>Visual file comparison</li>
+                                    </ul>
+                                </div>
+                                <div class="workflow-column">
+                                    <h4>Use Terminal for:</h4>
+                                    <ul class="checklist">
+                                        <li>Real Git workflow</li>
+                                        <li>Updating projects</li>
+                                        <li>Fixing issues</li>
+                                        <li>Learning Git fundamentals</li>
+                                    </ul>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="substep">
+                            <h4>🧩 Other Useful Commands</h4>
+                            
+                            <div class="terminal-block">
+                                <span class="comment"># 🔁 Pull new changes from GitHub (if using multiple devices)</span><br>
+                                <span class="command">git pull</span><br><br>
+                                
+                                <span class="comment"># 📦 Undo staging (if they added something by mistake)</span><br>
+                                <span class="command">git reset</span><br><br>
+                                
+                                <span class="comment"># 🔍 View commit history</span><br>
+                                <span class="command">git log</span><br>
+                                <span class="comment">(Press 'q' to exit)</span>
+                            </div>
+                        </div>
+                        
+                        <div style="text-align: center; margin-top: 30px;">
+                            <button class="btn cheatsheet-btn" id="showCheatsheet">
+                                <i class="fas fa-file-alt"></i> Show Student Cheat Sheet
+                            </button>
+                        </div>
+                        
+                        <button class="btn mark-complete" data-step="8">Mark Step Complete</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="workflow-section">
+        <div class="container">
+            <h2 class="section-title">Student Git Cheat Sheet</h2>
+            
+            <div class="workflow-container">
+                <div class="workflow-card">
+                    <div class="workflow-step">
+                        <div class="workflow-step-number">1</div>
+                        <div>
+                            <h4>Check Status</h4>
+                            <p>See what files have changed</p>
+                        </div>
+                    </div>
+                    <div class="terminal-block">
+                        <span class="command">git status</span>
+                    </div>
+                </div>
+                
+                <div class="workflow-card">
+                    <div class="workflow-step">
+                        <div class="workflow-step-number">2</div>
+                        <div>
+                            <h4>Add Changes</h4>
+                            <p>Stage all modified files</p>
+                        </div>
+                    </div>
+                    <div class="terminal-block">
+                        <span class="command">git add .</span>
+                    </div>
+                </div>
+                
+                <div class="workflow-card">
+                    <div class="workflow-step">
+                        <div class="workflow-step-number">3</div>
+                        <div>
+                            <h4>Commit</h4>
+                            <p>Save changes with a message</p>
+                        </div>
+                    </div>
+                    <div class="terminal-block">
+                        <span class="command">git commit -m "message"</span>
+                    </div>
+                </div>
+                
+                <div class="workflow-card">
+                    <div class="workflow-step">
+                        <div class="workflow-step-number">4</div>
+                        <div>
+                            <h4>Push to GitHub</h4>
+                            <p>Upload changes to GitHub</p>
+                        </div>
+                    </div>
+                    <div class="terminal-block">
+                        <span class="command">git push</span>
+                    </div>
+                </div>
+                
+                <div class="workflow-card">
+                    <div class="workflow-step">
+                        <div class="workflow-step-number">5</div>
+                        <div>
+                            <h4>Pull from GitHub</h4>
+                            <p>Download changes from GitHub</p>
+                        </div>
+                    </div>
+                    <div class="terminal-block">
+                        <span class="command">git pull</span>
+                    </div>
+                </div>
+                
+                <div class="workflow-card">
+                    <div class="workflow-step">
+                        <div class="workflow-step-number">6</div>
+                        <div>
+                            <h4>View History</h4>
+                            <p>See all previous commits</p>
+                        </div>
+                    </div>
+                    <div class="terminal-block">
+                        <span class="command">git log</span>
+                    </div>
+                </div>
+            </div>
+            
+            <div style="text-align: center; margin-top: 30px;">
+                <p><strong>Daily Workflow:</strong> <code>git add .</code> → <code>git commit -m "message"</code> → <code>git push</code></p>
+            </div>
+        </div>
+    </section>
+
+    <section class="results-section">
+        <div class="container">
+            <h2 class="section-title">What You'll Know After This Workshop</h2>
+            
+            <div class="results-grid">
+                <div class="result-card">
+                    <div class="result-icon">
+                        <i class="fas fa-code-branch"></i>
+                    </div>
+                    <h3>VS Code Git UI</h3>
+                    <p>Manage Git repositories through VS Code UI without terminal</p>
+                </div>
+                
+                <div class="result-card">
+                    <div class="result-icon">
+                        <i class="fas fa-terminal"></i>
+                    </div>
+                    <h3>Git Terminal Commands</h3>
+                    <p>Essential Git commands for daily workflow (add, commit, push)</p>
+                </div>
+                
+                <div class="result-card">
+                    <div class="result-icon">
+                        <i class="fas fa-check-circle"></i>
+                    </div>
+                    <h3>Real Git Workflow</h3>
+                    <p>Proper Git workflow that developers use every day</p>
+                </div>
+                
+                <div class="result-card">
+                    <div class="result-icon">
+                        <i class="fas fa-plus-circle"></i>
+                    </div>
+                    <h3>Creating GitHub Repos</h3>
+                    <p>Automatically create GitHub repositories with one click</p>
+                </div>
+                
+                <div class="result-card">
+                    <div class="result-icon">
+                        <i class="fas fa-globe"></i>
+                    </div>
+                    <h3>Hosting with GitHub Pages</h3>
+                    <p>Publish and host static websites for free</p>
+                </div>
+                
+                <div class="result-card">
+                    <div class="result-icon">
+                        <i class="fas fa-sync-alt"></i>
+                    </div>
+                    <h3>Updating Websites Live</h3>
+                    <p>Make changes and see them go live in seconds</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="printable-section">
+        <div class="container">
+            <h2 class="section-title">Quick Printable Checklist</h2>
+            
+            <div class="printable-checklist">
+                <h3 style="text-align: center; margin-bottom: 20px; color: var(--accent);">VS CODE + GITHUB WORKSHOP CHECKLIST</h3>
+                
+                <ol>
+                    <li><strong>Install Git + VS Code</strong> with required extensions</li>
+                    <li><strong>Create HTML file</strong> in VS Code with basic structure</li>
+                    <li><strong>Initialize Git repo</strong> in VS Code using Source Control panel</li>
+                    <li><strong>Commit changes</strong> with descriptive messages</li>
+                    <li><strong>Publish to GitHub</strong> with one-click from VS Code</li>
+                    <li><strong>Enable GitHub Pages</strong> in repository Settings</li>
+                    <li><strong>Learn Terminal Commands</strong> for daily updates (add, commit, push)</li>
+                    <li><strong>Use Daily Workflow</strong>: <code>git add .</code> → <code>git commit -m "message"</code> → <code>git push</code></li>
+                </ol>
+                
+                <div style="text-align: center; margin-top: 30px;">
+                    <button class="btn" onclick="window.print()">
+                        <i class="fas fa-print"></i> Print This Checklist
+                    </button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <div class="container">
+            <p>GitHub Workshop - VS Code Edition | VS Code UI + Terminal Commands for Real Git Workflow</p>
+            <p style="margin-top: 15px; color: #8b949e;">
+                <i class="fas fa-code"></i> Made for educational purposes | 
+                <i class="fab fa-github"></i> Perfect balance of UI + Terminal
+            </p>
+            <button class="btn" id="resetProgress" style="margin-top: 20px; background-color: var(--secondary);">Reset Workshop Progress</button>
+        </div>
+    </footer>
+
+    <!-- Cheatsheet Modal -->
+    <div id="cheatsheetModal" style="display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background-color: rgba(0,0,0,0.8); z-index: 1000; justify-content: center; align-items: center;">
+        <div style="background-color: var(--primary); padding: 40px; border-radius: 10px; max-width: 800px; width: 90%; max-height: 80vh; overflow-y: auto; position: relative;">
+            <button id="closeCheatsheet" style="position: absolute; top: 15px; right: 15px; background: none; border: none; color: var(--text); font-size: 1.5rem; cursor: pointer;">×</button>
+            
+            <h2 style="text-align: center; margin-bottom: 30px; color: var(--accent);">📘 Student Git Cheat Sheet</h2>
+            
+            <div class="terminal-block" style="margin-bottom: 20px;">
+                <span class="comment"># See what's changed</span><br>
+                <span class="command">git status</span><br><br>
+                
+                <span class="comment"># Add all changed files</span><br>
+                <span class="command">git add .</span><br><br>
+                
+                <span class="comment"># Save the changes with a message</span><br>
+                <span class="command">git commit -m "your message"</span><br><br>
+                
+                <span class="comment"># Upload to GitHub</span><br>
+                <span class="command">git push</span><br><br>
+                
+                <span class="comment"># Bring updates from GitHub to your laptop</span><br>
+                <span class="command">git pull</span>
+            </div>
+            
+            <h3 style="margin-top: 30px; margin-bottom: 15px;">⭐ Daily Workflow (Muscle Memory)</h3>
+            <div class="terminal-block">
+                <span class="command">git add .</span><br>
+                <span class="command">git commit -m "Describe your changes"</span><br>
+                <span class="command">git push</span>
+            </div>
+            
+            <h3 style="margin-top: 30px; margin-bottom: 15px;">🔧 Other Useful Commands</h3>
+            <div class="terminal-block">
+                <span class="comment"># Undo staging (if you added wrong files)</span><br>
+                <span class="command">git reset</span><br><br>
+                
+                <span class="comment"># View commit history</span><br>
+                <span class="command">git log</span><br>
+                <span class="comment">Press 'q' to exit</span><br><br>
+                
+                <span class="comment"># Check remote repository URL</span><br>
+                <span class="command">git remote -v</span>
+            </div>
+            
+            <div style="text-align: center; margin-top: 30px;">
+                <button class="btn cheatsheet-btn" onclick="window.print()">
+                    <i class="fas fa-print"></i> Print Cheat Sheet
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Workshop progress tracking
+        document.addEventListener('DOMContentLoaded', function() {
+            const progressFill = document.getElementById('progressFill');
+            const progressText = document.getElementById('progressText');
+            const markCompleteButtons = document.querySelectorAll('.mark-complete');
+            const resetButton = document.getElementById('resetProgress');
+            const showCheatsheetBtn = document.getElementById('showCheatsheet');
+            const cheatsheetModal = document.getElementById('cheatsheetModal');
+            const closeCheatsheetBtn = document.getElementById('closeCheatsheet');
+            
+            // Load completed steps from localStorage
+            let completedSteps = JSON.parse(localStorage.getItem('githubWorkshopCompletedSteps')) || [];
+            
+            // Update progress display
+            function updateProgress() {
+                const totalSteps = 8;
+                const completedCount = completedSteps.length;
+                const percentage = (completedCount / totalSteps) * 100;
+                
+                progressFill.style.width = percentage + '%';
+                progressText.textContent = `Step ${Math.min(completedCount + 1, totalSteps)} of ${totalSteps}`;
+                
+                // Update step visuals
+                document.querySelectorAll('.step').forEach((step, index) => {
+                    const stepNum = index + 1;
+                    const stepCompleteBtn = step.querySelector('.mark-complete');
+                    
+                    if (completedSteps.includes(stepNum)) {
+                        step.style.opacity = '0.8';
+                        if (stepCompleteBtn) {
+                            stepCompleteBtn.textContent = '✓ Step Completed';
+                            stepCompleteBtn.style.backgroundColor = 'var(--success)';
+                        }
+                    } else {
+                        step.style.opacity = '1';
+                        if (stepCompleteBtn) {
+                            stepCompleteBtn.textContent = 'Mark Step Complete';
+                            stepCompleteBtn.style.backgroundColor = 'var(--accent)';
+                        }
+                    }
+                });
+            }
+            
+            // Mark step as complete
+            markCompleteButtons.forEach(button => {
+                button.addEventListener('click', function() {
+                    const stepNum = parseInt(this.getAttribute('data-step'));
+                    
+                    if (!completedSteps.includes(stepNum)) {
+                        completedSteps.push(stepNum);
+                        localStorage.setItem('githubWorkshopCompletedSteps', JSON.stringify(completedSteps));
+                        updateProgress();
+                        
+                        // Scroll to next step if not last
+                        if (stepNum < 8) {
+                            document.getElementById(`step${stepNum + 1}`).scrollIntoView({
+                                behavior: 'smooth'
+                            });
+                        }
+                    }
+                });
+            });
+            
+            // Reset progress
+            resetButton.addEventListener('click', function() {
+                if (confirm("Are you sure you want to reset your workshop progress?")) {
+                    completedSteps = [];
+                    localStorage.removeItem('githubWorkshopCompletedSteps');
+                    updateProgress();
+                    
+                    // Scroll to top
+                    window.scrollTo({
+                        top: 0,
+                        behavior: 'smooth'
+                    });
+                }
+            });
+            
+            // Cheatsheet modal
+            showCheatsheetBtn.addEventListener('click', function() {
+                cheatsheetModal.style.display = 'flex';
+            });
+            
+            closeCheatsheetBtn.addEventListener('click', function() {
+                cheatsheetModal.style.display = 'none';
+            });
+            
+            // Close modal when clicking outside
+            cheatsheetModal.addEventListener('click', function(e) {
+                if (e.target === cheatsheetModal) {
+                    cheatsheetModal.style.display = 'none';
+                }
+            });
+            
+            // Initialize progress display
+            updateProgress();
+            
+            // Smooth scrolling for anchor links
+            document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+                anchor.addEventListener('click', function(e) {
+                    e.preventDefault();
+                    
+                    const targetId = this.getAttribute('href');
+                    if (targetId === '#') return;
+                    
+                    const targetElement = document.querySelector(targetId);
+                    if (targetElement) {
+                        targetElement.scrollIntoView({
+                            behavior: 'smooth'
+                        });
+                    }
+                });
+            });
+        });
+    </script>
+</body>
+</html>
